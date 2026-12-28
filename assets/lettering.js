@@ -1,7 +1,18 @@
 // Inflated type from variable-width centre lines. Each sample of a stroke
 // adds a sphere to the surface, then a smoothing pass blends the joins.
 (() => {
-  const word = document.getElementById('word');
+  let word = document.getElementById('word');
+  // A returning visitor may still have the single-canvas HTML and CSS cached.
+  // Children of a canvas are fallback content and won't be displayed.
+  const singleCanvas = word.tagName === 'CANVAS';
+  if(singleCanvas){
+    const group=document.createElement('span');
+    group.id=word.id;
+    group.setAttribute('aria-hidden','true');
+    group.style.cssText='display:block;position:relative;aspect-ratio:4/1;pointer-events:none';
+    word.replaceWith(group);
+    word=group;
+  }
   const clamp = (n, a=0, b=1) => Math.min(b, Math.max(a,n));
   const gaussian = n => Math.exp(-n*n);
   const pi = Math.PI;
@@ -161,6 +172,7 @@
   const balloons=letters.map(([left,paths],i)=>{
     const canvas=document.createElement('canvas');
     const centre=[130,130,136,114,65,124,130][i];
+    if(singleCanvas) canvas.style.cssText='position:absolute;top:0;height:100%;width:calc(100% * 280 / 1440)';
     canvas.style.left=left/1440*100+'%';
     canvas.style.transformOrigin=centre/280*100+'% 50%';
     word.append(canvas);
