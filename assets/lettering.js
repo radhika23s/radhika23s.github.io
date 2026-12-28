@@ -169,8 +169,11 @@
   const scene=word.closest('.universe');
   const rider=document.getElementById('mug');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  // The demo URL explicitly opts into a single preview and the spring effect.
+  const demo=new URLSearchParams(location.search).get('motion')==='demo';
   const balloons=letters.map(([left,paths],i)=>{
     const canvas=document.createElement('canvas');
+    canvas.setAttribute('aria-hidden','true');
     const centre=[130,130,136,114,65,124,130][i];
     if(singleCanvas) canvas.style.cssText='position:absolute;top:0;height:100%;width:calc(100% * 280 / 1440)';
     canvas.style.left=left/1440*100+'%';
@@ -199,7 +202,7 @@
 
   function place(b){
     const transform=b.x || b.y
-      ? 'translate('+b.x*unit+'px,'+b.y*unit+'px) rotate('+b.x*.072+'deg)'
+      ? 'translate('+b.x*unit+'px,'+b.y*unit+'px) rotate('+b.x*.052+'deg)'
       : '';
     b.canvas.style.transform=transform;
     if(b===seat) rider.style.transform=transform;
@@ -241,54 +244,79 @@
     }
     if(moving) frame=requestAnimationFrame(step);
   }
-  function start(){
-    if(!frame){
+  function update(){
+    // Keep direct manipulation available with OS animations disabled.
+    // No easing, momentum, or automatic motion in this mode.
+    if((reduced.matches && !demo) || document.hidden){
+      cancelAnimationFrame(frame);
+      frame=0;
+      for(const b of balloons){
+        b.x=b.tx;b.y=b.ty;b.vx=b.vy=0;
+        place(b);
+      }
+    } else if(!frame){
       lastTime=performance.now();
       frame=requestAnimationFrame(step);
     }
   }
-  function release(){
-    for(const b of balloons) b.tx=b.ty=0;
-    if(reduced.matches || document.hidden){
-      cancelAnimationFrame(frame);
-      frame=0;
-      for(const b of balloons){
-        b.x=b.y=b.vx=b.vy=0;
-        place(b);
-      }
-    } else start();
+  let previewTimer,returnTimer;
+  function clearTimers(){
+    clearTimeout(previewTimer);
+    clearTimeout(returnTimer);
   }
-  function repel(event){
-    if(!event.isPrimary || reduced.matches || document.hidden) return;
-    const rect=word.getBoundingClientRect();
-    const px=(event.clientX-rect.left)/unit,py=(event.clientY-rect.top)/unit;
+  function release(){
+    clearTimers();
+    for(const b of balloons) b.tx=b.ty=0;
+    update();
+  }
+  function pushFrom(px,py,pressed=false){
     for(const b of balloons){
-      // Rest positions keep the force steady when the mouse stops moving.
-      const dx=b.cx-px,dy=180-py;
+      // Use the unmoving button as the reference so a letter cannot chase
+      // the pointer back and forth when its own canvas leaves the cursor.
+      const dx=b.cx-px,dy=(180-py)*.72;
       const distance=Math.hypot(dx,dy);
-      if(distance<9 && (b.tx || b.ty)) continue;
-      const t=clamp(1-Math.hypot(dx/254,dy/310));
-      const force=36*t*t*(3-2*t);
-      b.tx=distance<9 ? 0 : force*dx/distance;
-      b.ty=distance<9 ? -force : force*dy/distance;
-      if(b===seat) b.ty=Math.max(-16,b.ty);
+      const t=clamp((1-Math.hypot(dx/270,(180-py)/320))/.65);
+      const force=t*t*(3-2*t)*(pressed ? 1.16 : 1);
+      if(distance<10){
+        if(Math.hypot(b.tx,b.ty)<30){b.tx=0;b.ty=-50*force}
+      }else{
+        b.tx=62*force*dx/distance;
+        b.ty=(dy>0 ? 40 : 51)*force*dy/distance;
+      }
+      if(b===seat) b.ty=Math.max(-36,b.ty);
     }
     // Pass pressure to neighbours so the narrow I never gets swallowed.
     for(let i=1;i<balloons.length;i++){
-      const push=balloons[i-1].tx-13;
+      const push=balloons[i-1].tx-19;
       if(push>0) balloons[i].tx=Math.max(balloons[i].tx,push);
     }
     for(let i=balloons.length-2;i>=0;i--){
-      const push=balloons[i+1].tx+13;
+      const push=balloons[i+1].tx+19;
       if(push<0) balloons[i].tx=Math.min(balloons[i].tx,push);
     }
-    start();
+    update();
+  }
+  function repel(event){
+    if(event.isPrimary===false || document.hidden || !unit || rider.contains(event.target)) return;
+    const rect=word.getBoundingClientRect();
+    clearTimers();
+    pushFrom((event.clientX-rect.left)/unit,(event.clientY-rect.top)/unit,!!event.buttons);
+  }
+  function preview(){
+    if(document.hidden || document.querySelector('dialog[open]')) return;
+    clearTimers();
+    pushFrom(682,180,true);
+    returnTimer=setTimeout(release,1300);
   }
   scene.addEventListener('pointermove',repel,{passive:true});
   scene.addEventListener('pointerdown',repel,{passive:true});
-  scene.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse') release()});
-  scene.addEventListener('pointerleave',release);
+  scene.addEventListener('pointerup',e=>{
+    if(e.pointerType==='mouse') repel(e);
+    else returnTimer=setTimeout(release,230);
+  });
+  scene.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch') release()});
   scene.addEventListener('pointercancel',release);
+  word.addEventListener('click',e=>{if(e.detail===0) preview()});
   window.addEventListener('blur',release);
   window.addEventListener('scroll',release,{passive:true});
   window.addEventListener('hashchange',release);
@@ -314,7 +342,12 @@
   }
   document.querySelectorAll('.spark').forEach(chrome);
   layout();
-  new ResizeObserver(()=>{layout();release()}).observe(scene);
+  new ResizeObserver(()=>{
+    const previous=unit;
+    layout();
+    if(unit!==previous) release();
+  }).observe(scene);
+  if(demo) previewTimer=setTimeout(preview,400);
 })();
 
 // Keep the foil stars on the same ellipse as its two front/back halves.

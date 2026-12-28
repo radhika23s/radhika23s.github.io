@@ -75,3 +75,57 @@
   window.addEventListener('hashchange', render);
   render();
 })();
+
+// Draw a matching pair of native cursors on a two-pixel grid. The browser
+// handles tracking and hit testing, including inside the modal dialog.
+(() => {
+  const colors = {x:'#24132f', w:'#fffbff', l:'#d9b4ff', p:'#fa94cb'};
+  function cursor(name, rows, tipX, fallback) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 32;
+    const ctx = canvas.getContext('2d');
+    rows.forEach((row, y) => [...row].forEach((cell, x) => {
+      if (!colors[cell]) return;
+      ctx.fillStyle = colors[cell];
+      ctx.fillRect(x * 2, y * 2, 2, 2);
+    }));
+    const value = 'url("' + canvas.toDataURL() + '") ' + tipX + ' 1, ' + fallback;
+    document.documentElement.style.setProperty('--' + name, value);
+  }
+  cursor('arrow', [
+    'x',
+    'xx',
+    'xwx',
+    'xwwx',
+    'xwwwx',
+    'xwwwwx',
+    'xwwwwwx',
+    'xwwwwwwx',
+    'xwwwwwwwx',
+    'xwwwwwwllx',
+    'xwwwlxxxxxx',
+    'xwwxwlx',
+    'xlxxwlx',
+    'xx..xwlx',
+    '....xllx',
+    '.....xx'
+  ], 1, 'default');
+  cursor('hand', [
+    '.....xx',
+    '....xwwx',
+    '....xwlx',
+    '....xwlx',
+    '....xwlxxx',
+    '....xwlxwwxxx',
+    '....xwwxwwxwwxx',
+    '.xx.xwwwwwwwwwwx',
+    'xwwxxwwwwwwwwwlx',
+    'xlwwwwwwwwwwwwlx',
+    '.xlwwwwwwwwwwllx',
+    '..xlwwwwwwwwllx',
+    '...xlllllllllx',
+    '....xxxxxxxxx',
+    '....xplllwwpx',
+    '....xxxxxxxxx'
+  ], 12, 'pointer');
+})();

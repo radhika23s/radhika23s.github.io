@@ -19,10 +19,10 @@ header{height:clamp(62px,7.3svh,86px);display:flex;align-items:center;justify-co
 #toggle{display:none}
 main{min-height:calc(100svh - clamp(62px,7.3svh,86px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.2rem,4.75svh,5rem);padding:0 0 3.7svh}
 .showcase{width:min(100%, 165svh, 1820px);text-align:center}
-.universe{position:relative;overflow:clip;aspect-ratio:1600/555;isolation:isolate}
+.universe{position:relative;overflow-x:clip;aspect-ratio:1600/555;isolation:isolate}
 .universe h1{margin:0;position:absolute;inset:30.6% 4.9% auto;z-index:2}
-#word{display:block;position:relative;width:100%;aspect-ratio:4/1;pointer-events:none}
-#word canvas{position:absolute;top:0;height:100%;width:calc(100% * 280 / 1440)}
+#word{display:block;position:relative;width:100%;aspect-ratio:4/1;padding:0;touch-action:pan-y pinch-zoom}
+#word canvas{position:absolute;top:0;height:100%;width:calc(100% * 280 / 1440);pointer-events:none}
 .orbit{position:absolute;inset:29.4% 1.5% 24.7%;border:clamp(1px,.125vw,2.5px) solid rgba(239,235,247,.84);border-radius:50%;transform:rotate(-11deg);pointer-events:none}
 .rear{clip-path:inset(0 0 49.95%);z-index:1}
 .front{clip-path:inset(50% 0 0);z-index:3}
@@ -95,7 +95,7 @@ h2{font-size:1.2rem;margin:0;letter-spacing:-.04em}
 .actions>*{font:600 .95rem/1.35 var(--mono);border:1px solid var(--accent);color:var(--accent);padding:.66em .92em;border-radius:10px}
 .actions>*:first-child,.actions>*:hover{color:#150f1f;background:var(--accent)}
 .actions>*:first-child:hover{background:white}
-.pane summary,.mail{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.pane summary,.mail{color:var(--accent);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .mail{display:block;width:fit-content;max-width:100%;margin-top:1rem;font-family:var(--mono);font-size:1rem}
 @media(max-width:560px){
   .contact-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}
@@ -154,6 +154,11 @@ dialog:has(.skills-list){width:min(710px,92vw)}
 }
 @media(max-width:370px){
   .sub{font-size:.91rem;margin-top:8px}.sub span{font-size:0;display:block} .brand{font-size:.82rem} .pane{font-size:1rem}
+}
+@media (any-pointer:fine) and (forced-colors:none){
+  html,dialog::backdrop{cursor:var(--arrow,auto)}
+  button,a[href],summary{cursor:var(--hand,pointer)}
+  .pane{cursor:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
