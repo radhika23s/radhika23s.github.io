@@ -1,17 +1,14 @@
 # Radhika Suryawanshi
 
-[Portfolio](https://radhika23s.github.io/) · [Projects](https://radhika23s.github.io/#projects) · [Contact](https://radhika23s.github.io/#contact)
+[Portfolio](https://radhika23s.github.io/) · [Skills](https://radhika23s.github.io/#skills) · [Projects](https://radhika23s.github.io/#projects) · [Contact](https://radhika23s.github.io/#contact)
 
-I study Computer Engineering at PCCOE in Pune and minor in Generative AI. This site brings together my projects, coursework and community experience.
+I study Computer Engineering at PCCOE in Pune, with a minor in Generative AI. My interests include software engineering, AI, machine learning and cybersecurity.
 
-## How the artwork works
+## About the site
 
-- `lettering.js` builds each letter from curved strokes of varying thickness. The browser computes surface normals and light reflections to give the letters their glossy finish.
-- `character.js` draws and animates the character on a small integer grid. Click the mug for a coffee break.
-- `style.css` shapes the pastel folders, stationery and orbit. The layout adapts to phones and respects reduced motion.
-- `index.html` holds the text and links. `main.js` manages navigation, keyboard access and the contact panel.
+The portfolio runs on HTML, CSS and JavaScript. The browser draws the glossy lettering and animated character on canvas. CSS shapes the folders and orbit.
 
-The website uses native HTML, CSS and JavaScript. All interface artwork is drawn in code. The certificates and trophy photo in `credentials/` open only when a visitor follows a link.
+The text and links live in `index.html`. The styles and scripts are in `assets/`, and `credentials/` contains supporting documents.
 
 ## Run locally
 

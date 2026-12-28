@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#030204">
   <title>Radhika Suryawanshi | Computer Engineering</title>
-  <meta name="description" content="Radhika Suryawanshi, a Computer Engineering student at PCCOE, Pune. Explore projects in financial crime analysis, flood mapping and connected hardware.">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="lettering.js"></script>
-  <script defer src="character.js"></script>
-  <script defer src="main.js"></script>
+  <meta name="description" content="Radhika Suryawanshi is a Computer Engineering undergraduate at PCCOE, Pune, pursuing a minor in Generative AI. Explore her skills, work and experience.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/lettering.js"></script>
+  <script defer src="assets/character.js"></script>
+  <script defer src="assets/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#folders">Skip to folders</a>
@@ -67,12 +67,11 @@
     <div class="pane" tabindex="0"></div>
   </dialog>
   <template id="about">
-    <p class="kicker">PCCOE · Pune, India</p>
+    <p class="kicker">Pune, India</p>
     <h3>Hi, I’m Radhika.</h3>
-    <p>I’m studying Computer Engineering with a minor in Generative AI. I like working on problems where a single connection can change the answer.</p>
-    <p>In SafeFlow, that might be a payment that circles back to its sender. In RescueGap, it’s a road that cuts off a building when it floods.</p>
-    <p>Outside class, I’ve worked on security challenges with OWASP PCCOE and led a hackathon team to the finals in Bengaluru.</p>
-    <div class="actions"><a href="#projects">Explore projects</a><a href="#contact">Contact me</a></div>
+    <p>I’m a Computer Engineering undergraduate at Pimpri Chinchwad College of Engineering (PCCOE), pursuing a minor in Generative AI. My interests span software engineering, artificial intelligence, machine learning and cybersecurity.</p>
+    <p>I enjoy figuring out how to turn an everyday problem into something useful. Hackathons have taught me how to lead a team under pressure, and research has taught me to question my first answer. I also enjoy learning alongside other students in technical communities.</p>
+    <div class="actions"><a href="#skills">Explore skills</a><a href="#contact">Contact me</a></div>
   </template>
   <template id="projects">
     <p class="kicker">Selected work</p>
@@ -117,20 +116,55 @@
       <p>I joined the security team of PCCOE’s OWASP Student Chapter and practised solving security challenges in capture-the-flag competitions.</p>
       <div class="actions"><a href="credentials/owasp-pccoe.webp" target="_blank" rel="noopener">Selection letter</a></div>
     </article>
-    <article><h3>GirlScript Summer of Code</h3><p>Selected as a contributor for the open-source programme.</p></article>
+    <article>
+      <h3>GirlScript Summer of Code 2026</h3>
+      <p class="stack">Selected as Contributor / Mentee · Open Source Track</p>
+      <div class="actions"><a href="credentials/gssoc-2026.webp" target="_blank" rel="noopener">Selection badges</a></div>
+    </article>
   </template>
   <template id="skills">
-    <p class="kicker">Tools and foundations</p>
-    <dl>
-      <dt>Programming</dt><dd>C++, SQL, Python and C fundamentals</dd>
-      <dt>Computer science</dt><dd>Object-oriented programming, database management and computer networks</dd>
-      <dt>Machine learning tools &amp; fundamentals</dt><dd>scikit-learn, XGBoost, SHAP, pandas, NumPy and model evaluation</dd>
-      <dt>Generative AI coursework</dt><dd>Language models, embeddings, retrieval-augmented generation and AI agents</dd>
-      <dt>Backend &amp; tools</dt><dd>FastAPI, REST APIs, SQLite, MySQL, Git and GitHub</dd>
-      <dt>Cloud labs</dt><dd>Google Cloud, VPC networks, access control and Terraform</dd>
-      <dt>Upskilling in</dt><dd>Data Structures and Algorithms (DSA) with C++</dd>
-    </dl>
-    <div class="actions"><a href="#projects">See projects</a></div>
+    <div class="skills-list">
+      <details>
+        <summary><strong>Programming &amp; core CS</strong><span>C++, SQL, Python and C fundamentals, OOP, DBMS and computer networks</span></summary>
+        <p>Classes and objects, inheritance, polymorphism, relational database design, SQL joins and network protocols.</p>
+      </details>
+      <details>
+        <summary><strong>Machine learning &amp; data analysis</strong><span>Random forests, XGBoost, K-means clustering, neural networks and model evaluation</span></summary>
+        <dl>
+          <dt>Data preparation</dt><dd>Cleaning data, engineering features, scaling inputs and handling class imbalance with SMOTE on the training set.</dd>
+          <dt>Modelling</dt><dd>Supervised classification, unsupervised clustering and ensemble methods including LightGBM and CatBoost.</dd>
+          <dt>Evaluation &amp; explainability</dt><dd>Stratified splits, cross-validation, precision, recall, F1, ROC-AUC and SHAP feature contributions.</dd>
+          <dt>Tools</dt><dd>Python, pandas, NumPy, scikit-learn, TensorFlow and Matplotlib.</dd>
+        </dl>
+      </details>
+      <details>
+        <summary><strong>Generative AI coursework</strong><span>Encoders and decoders, autoencoders, VAEs, GANs, embeddings and retrieval-augmented generation (RAG)</span></summary>
+        <dl>
+          <dt>Generative models</dt><dd>Encoder–decoder architectures, latent spaces, reconstruction and sampling in variational autoencoders (VAEs), and generator–discriminator training in generative adversarial networks (GANs).</dd>
+          <dt>Applied AI</dt><dd>Prompt engineering, vector embeddings, semantic retrieval, grounding responses in retrieved documents and coordinating AI agents.</dd>
+          <dt>Tools</dt><dd>TensorFlow and the Gemini API, including masking personal data before sending a prompt.</dd>
+        </dl>
+      </details>
+      <details>
+        <summary><strong>Data structures &amp; algorithms</strong><span>Upskilling in C++ · Arrays, strings, hashing and problem-solving patterns</span></summary>
+        <p>Practising two pointers, sliding windows, prefix sums and Kadane’s algorithm. I compare solutions by their time and space complexity.</p>
+      </details>
+      <details>
+        <summary><strong>Backend &amp; databases</strong><span>FastAPI, REST APIs, MySQL, SQLite, Git and GitHub</span></summary>
+        <p>API endpoints, role-based permissions, audit trails and SQL queries. I’ve also used NetworkX to explore relationships in graph data.</p>
+      </details>
+      <details>
+        <summary><strong>Cloud, security &amp; DevOps</strong><span>Google Cloud, IAM, VPC networks, firewall rules, flow logs and Terraform</span></summary>
+        <dl>
+          <dt>Hands-on labs</dt><dd>Configuring subnets, reviewing VPC flow logs, managing access and defining cloud infrastructure as code.</dd>
+          <dt>Coursework</dt><dd>Least privilege, Zero Trust, DevSecOps, CI/CD, Docker and Kubernetes fundamentals.</dd>
+        </dl>
+      </details>
+      <details>
+        <summary><strong>IoT &amp; embedded systems</strong><span>ESP32-S3, INA219 sensors, C++ and ThingSpeak</span></summary>
+        <p>Interfacing sensors with a microcontroller, transmitting readings over Wi-Fi and monitoring voltage, current and power on a cloud dashboard.</p>
+      </details>
+    </div>
   </template>
   <template id="education">
     <p class="kicker">2024 – 2028 · Pune</p>
@@ -171,7 +205,7 @@
     </article>
     <article>
       <h3>Other coursework</h3>
-      <p>Computer Networks with Udemy, Advanced C++ with Simplilearn and Python with Coding Ninjas.</p>
+      <p>Advanced C++ with Simplilearn and Python with Coding Ninjas.</p>
     </article>
   </template>
   <template id="beyond">
@@ -203,8 +237,10 @@
   <template id="contact">
     <p class="kicker">Pune, India</p>
     <h3>Get in touch</h3>
-    <p>I’d love to hear about engineering internships, project ideas and collaborations.</p>
-    <a class="mail" href="mailto:radhika.suryawanshi24@pccoepune.org">radhika.suryawanshi24@pccoepune.org</a>
+    <div class="contact-lines">
+      <a class="mail" href="mailto:radhikasuryawanshi323@gmail.com">radhikasuryawanshi323@gmail.com</a>
+      <a href="https://www.instagram.com/radhika_23s/" aria-label="Instagram @radhika_23s">Instagram <span>@radhika_23s</span></a>
+    </div>
     <div class="actions"><button id="copy" type="button">Copy email</button><a href="https://www.linkedin.com/in/radhika-suryawanshi-2309r/">LinkedIn</a><a href="https://github.com/radhika23s">GitHub</a></div>
     <p id="notice" aria-live="polite"></p>
   </template>

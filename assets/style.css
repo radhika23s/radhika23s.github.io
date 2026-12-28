@@ -96,6 +96,26 @@ h2{font-size:1.2rem;margin:0;letter-spacing:-.04em}
 .actions>*:first-child:hover{background:white}
 .pane summary,.mail{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .mail{font-family:var(--mono);font-size:1rem}
+.contact-lines{display:grid;justify-items:start;gap:10px;margin-top:1rem}
+.contact-lines a{overflow-wrap:anywhere;max-width:100%}
+.contact-lines span,.contact-lines a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.pane #notice:empty{margin:0}
+dialog:has(.skills-list){width:min(710px,92vw)}
+.pane:has(.skills-list){padding-block:6px 12px}
+.skills-list details+details{border-top:1px solid #fff2}
+.skills-list summary{position:relative;display:block;list-style:none;text-decoration:none;padding:17px 36px 17px 0;border-radius:4px}
+.skills-list summary::-webkit-details-marker{display:none}
+.skills-list summary::before,.skills-list summary::after{position:absolute;content:"";right:4px;top:25px;width:14px;height:2px;background:currentColor}
+.skills-list summary::after{transform:rotate(90deg)}
+.skills-list details[open] summary::after{display:none}
+.skills-list strong{display:block;font:600 1rem/1.4 var(--mono)}
+.skills-list summary span{display:block;margin-top:4px;font-size:1rem;line-height:1.45;color:#ede8f3}
+.skills-list summary:hover strong{color:#fff}
+.skills-list details[open] summary{padding-bottom:10px}
+.skills-list details p,.skills-list dl{margin:0 0 20px;padding-left:1em;border-left:2px solid #cc9ef055;font-size:1rem;line-height:1.55}
+.skills-list dt{font:600 .96rem/1.5 system-ui,sans-serif}
+.skills-list dd{margin:.12em 0 .7em}
+.skills-list dd:last-child{margin-bottom:0}
 .fallback{text-align:center}
 .fallback a{text-decoration:underline}
 @media(max-width:900px){
