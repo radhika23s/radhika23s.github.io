@@ -11,7 +11,7 @@ I study Computer Engineering at PCCOE in Pune and minor in Generative AI. This s
 - `style.css` shapes the pastel folders, stationery and orbit. The layout adapts to phones and respects reduced motion.
 - `index.html` holds the text and links. `main.js` manages navigation, keyboard access and the contact panel.
 
-The website uses native HTML, CSS and JavaScript. All artwork is drawn in code, with no image files, sprite sheets, remote fonts or external libraries.
+The website uses native HTML, CSS and JavaScript. All interface artwork is drawn in code. The certificates and trophy photo in `credentials/` open only when a visitor follows a link.
 
 ## Run locally
 
