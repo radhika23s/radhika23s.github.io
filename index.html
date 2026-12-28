@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#030204">
+  <title>Radhika Suryawanshi | Computer Engineering</title>
+  <meta name="description" content="Radhika Suryawanshi, a Computer Engineering student at PCCOE, Pune. Explore projects in financial crime analysis, flood mapping and connected hardware.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lettering.js"></script>
+  <script defer src="character.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#folders">Skip to folders</a>
+  <header>
+    <a class="brand" href="#home" aria-label="Radhika Suryawanshi, home"><canvas class="spark" width="108" height="108" aria-hidden="true"></canvas>Radhika Suryawanshi</a>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Portfolio">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="Radhika-Suryawanshi.pdf" target="_blank" rel="noopener" aria-label="Résumé, PDF (opens in new tab)">Résumé</a>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="showcase" aria-label="Introduction">
+      <div class="universe">
+        <div class="orbit rear" aria-hidden="true"></div>
+        <h1><span class="accessible">Radhika Suryawanshi</span>
+          <canvas id="word" width="1440" height="360" aria-hidden="true">Radhika</canvas>
+        </h1>
+        <div class="orbit front" aria-hidden="true"></div>
+        <canvas class="spark s1" width="256" height="256" aria-hidden="true"></canvas>
+        <canvas class="spark s2" width="176" height="176" aria-hidden="true"></canvas>
+        <canvas class="spark s3" width="170" height="170" aria-hidden="true"></canvas>
+        <span class="glint" aria-hidden="true"></span>
+        <button type="button" id="mug" aria-label="Take a coffee break with Radhika">
+          <canvas id="person" width="108" height="144" aria-hidden="true"></canvas>
+        </button>
+      </div>
+      <p class="sub">Computer Engineering Student <span>/</span> Pune, IN</p>
+    </section>
+    <nav class="folders" id="folders" aria-label="Explore my profile">
+      <a href="#skills" class="folder lilac">
+        <span class="object" aria-hidden="true"><i class="back"></i><i class="paper code">&lt;/&gt;</i><i class="face"></i></span>
+        <span>Skills</span>
+      </a>
+      <a href="#education" class="folder rose">
+        <span class="object" aria-hidden="true"><i class="back"></i><i class="paper cap"><b></b></i><i class="face"></i></span>
+        <span>Education</span>
+      </a>
+      <a href="#certifications" class="folder pear">
+        <span class="object" aria-hidden="true"><i class="back"></i><i class="paper seal"><b></b></i><i class="face"></i></span>
+        <span>Certifications</span>
+      </a>
+      <a href="#beyond" class="folder sky">
+        <span class="object" aria-hidden="true"><i class="back"></i><i class="paper landscape"><b></b></i><i class="face"></i></span>
+        <span>Beyond Code</span>
+      </a>
+    </nav>
+  </main>
+
+  <dialog id="window" aria-labelledby="title">
+    <div class="bar"><span class="mini-folder" aria-hidden="true"></span><h2 id="title"></h2><button class="close" type="button" aria-label="Close" autofocus></button></div>
+    <div class="pane" tabindex="0"></div>
+  </dialog>
+  <template id="about">
+    <p class="kicker">PCCOE · Pune, India</p>
+    <h3>Hi, I’m Radhika.</h3>
+    <p>I’m studying Computer Engineering with a minor in Generative AI. I like working on problems where a single connection can change the answer.</p>
+    <p>In SafeFlow, that might be a payment that circles back to its sender. In RescueGap, it’s a road that cuts off a building when it floods.</p>
+    <p>Outside class, I’ve worked on security challenges with OWASP PCCOE and led a hackathon team to the finals in Bengaluru.</p>
+    <div class="actions"><a href="#projects">Explore projects</a><a href="#contact">Contact me</a></div>
+  </template>
+  <template id="projects">
+    <p class="kicker">Selected work</p>
+    <article>
+      <h3>SafeFlow</h3>
+      <p>Trace suspicious transfers across accounts and compare them with employee activity. Investigators can review the model’s reasons and send a case to a manager for a second review.</p>
+      <p class="stack">Python · FastAPI · XGBoost · SHAP · NetworkX</p>
+      <div class="actions"><a href="https://github.com/radhika23s/Safeflow">Source code</a><a href="https://ledger-sigma-gules.vercel.app/bank">Bank simulator</a></div>
+    </article>
+    <article>
+      <h3>RescueGap</h3>
+      <p>Can a building stay dry and still lose road access? RescueGap compares satellite images and simulates road closures. It flags buildings that lose their last route to the edge of an image.</p>
+      <p class="stack">Python · Computer vision · Road networks</p>
+      <details><summary>What the evaluation showed</summary>
+        <p>On the first 64 Louisiana tiles, the road method scored 31.8% F1 against 38.1% for a simpler baseline. On another 64 previously unused tiles, it scored 40.6% against 36.9%. Both tests cover the same flood. The simulation can’t verify routes beyond a tile.</p>
+      </details>
+      <div class="actions"><a href="https://github.com/radhika23s/RescueGap">Source code</a><a href="https://github.com/radhika23s/RescueGap/blob/main/docs/RESEARCH.md">Evaluation</a></div>
+    </article>
+    <article>
+      <h3>Waste-to-energy &amp; ink recovery</h3>
+      <p>My team built a thermoelectric prototype and connected its voltage and current readings to a cloud dashboard. We also explored using recovered carbon to prepare ink.</p>
+      <p class="stack">ESP32-S3 · INA219 · C++ · ThingSpeak</p>
+      <div class="actions"><a href="https://github.com/radhika23s/Smart-IoT-Enabled-Waste-to-Energy-System">Source code</a><a href="https://drive.google.com/file/d/1G2rg2sjO24jukuLviVHt6a1bau0ymQOW/view?usp=sharing">Prototype video</a></div>
+    </article>
+  </template>
+  <template id="experience">
+    <p class="kicker">Web development &amp; technical communities</p>
+    <article>
+      <h3>Freedom Park Preschool &amp; Nursery</h3>
+      <p class="stack">Website development · Four-month project</p>
+      <p>I worked on a responsive school website for families in Pune. Parents can explore programmes, check admission information and find school notices from their phones.</p>
+      <div class="actions"><a href="https://github.com/radhika23s/Freedom_park_prechool">View project</a></div>
+    </article>
+    <article><h3>OWASP PCCOE</h3><p class="stack">Security team member</p><p>I’m part of the campus security team. Capture-the-flag competitions are one way I practise solving security problems.</p></article>
+    <article><h3>GirlScript Summer of Code</h3><p>Selected as a contributor for the open-source programme.</p></article>
+  </template>
+  <template id="skills">
+    <p class="kicker">Tools and foundations</p>
+    <dl>
+      <dt>Programming</dt><dd>C++, SQL, Python and C fundamentals</dd>
+      <dt>Computer science</dt><dd>Object-oriented programming, database management, computer networks, data structures and algorithms</dd>
+      <dt>Machine learning projects</dt><dd>Scikit-learn, XGBoost, SHAP, Pandas, NumPy and model evaluation</dd>
+      <dt>Generative AI coursework</dt><dd>Language models, embeddings, retrieval-augmented generation and AI agents</dd>
+      <dt>Backend &amp; tools</dt><dd>FastAPI, REST APIs, SQLite, MySQL, Git and GitHub</dd>
+      <dt>Cloud labs</dt><dd>Google Cloud, VPC networks, access control and Terraform</dd>
+    </dl>
+    <div class="actions"><a href="#projects">See projects</a></div>
+  </template>
+  <template id="education">
+    <p class="kicker">2024 – 2028 · Pune</p>
+    <h3>B.Tech in Computer Engineering</h3>
+    <p>Pimpri Chinchwad College of Engineering<br>Nigdi, Pune</p>
+    <dl><dt>Minor</dt><dd>Generative AI</dd><dt>CGPA</dt><dd>8.19 / 10</dd><dt>Core coursework</dt><dd>Data structures, algorithms, object-oriented programming, database management and computer networks</dd></dl>
+  </template>
+  <template id="certifications">
+    <p class="kicker">Coursework &amp; hands-on training</p>
+    <article><h3>Google Cloud Cybersecurity</h3><p>I practised configuring a VPC, exploring network flow logs and defining infrastructure with Terraform in Google Cloud labs.</p></article>
+    <article><h3>Mastering Data Structures &amp; Algorithms using C and C++</h3><p>Abdul Bari · Udemy</p></article>
+    <article><h3>Advanced C++</h3><p>Simplilearn</p></article>
+    <article><h3>Python</h3><p>Coding Ninjas</p></article>
+  </template>
+  <template id="beyond">
+    <p class="kicker">Beyond the classroom</p>
+    <article><h3>Smart Horizon International Hackathon</h3><p>I led my team to the in-person finals in Bengaluru in 2026.</p></article>
+    <article><h3>CREST CTF</h3><p>Fifth place in a capture-the-flag security competition.</p></article>
+    <article><h3>Vedic Mathematics</h3><p>I placed fifth at a national-level competition in Bengaluru.</p></article>
+    <article><h3>Hackathon participation</h3><p>Smart India Hackathon (internal round), Indradhanu PCCOE, PICT TechFiesta, Hacksphere 1.0 and Alphabyte 2.0.</p></article>
+  </template>
+  <template id="contact">
+    <p class="kicker">Pune, India</p>
+    <h3>Get in touch</h3>
+    <p>I’d love to hear about engineering internships, project ideas and collaborations.</p>
+    <a class="mail" href="mailto:radhika.suryawanshi24@pccoepune.org">radhika.suryawanshi24@pccoepune.org</a>
+    <div class="actions"><button id="copy" type="button">Copy email</button><a href="https://www.linkedin.com/in/radhika-suryawanshi-2309r/">LinkedIn</a><a href="https://github.com/radhika23s">GitHub</a></div>
+    <p id="notice" aria-live="polite"></p>
+  </template>
+  <noscript><p class="fallback">Enable JavaScript to explore the animated portfolio, or visit <a href="https://github.com/radhika23s">my GitHub profile</a>.</p></noscript>
+</body>
+</html>
