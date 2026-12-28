@@ -110,10 +110,9 @@
 
   // A small analytical studio light rig: overhead softboxes, cool strip
   // reflections at the sides and a pink bounce along the lower rim.
-  function paint(ctx,body,left,s,idx) {
+  function paint(ctx,body,s,idx) {
     const {z,field,w,h}=body;
-    const base=Math.round(left*s);
-    const pixels=ctx.getImageData(base,0,w,h);
+    const pixels=ctx.createImageData(w,h);
     const rgb=pixels.data;
     for(let y=1;y<h-1;y++) {
       const v=y/h;
@@ -152,16 +151,137 @@
         rgb[b+3]=255*alpha;
       }
     }
-    ctx.putImageData(pixels,base,0);
+    ctx.putImageData(pixels,0,0);
   }
+
+  // Rasterise the lacquer once per letter. Only transforms change on hover.
+  const scene=word.closest('.universe');
+  const rider=document.getElementById('mug');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const balloons=letters.map(([left,paths],i)=>{
+    const canvas=document.createElement('canvas');
+    const centre=[130,130,136,114,65,124,130][i];
+    canvas.style.left=left/1440*100+'%';
+    canvas.style.transformOrigin=centre/280*100+'% 50%';
+    word.append(canvas);
+    return {canvas,paths,left,cx:left+centre,x:0,y:0,vx:0,vy:0,tx:0,ty:0};
+  });
+  const seat=balloons[5]; // K
+  let unit,scale,resizeTimer;
   function build(){
-    const s=clamp(window.devicePixelRatio*word.clientWidth/1440,.65,1.65);
-    word.width=Math.ceil(1440*s); word.height=Math.ceil(360*s);
-    const ctx=word.getContext('2d',{willReadFrequently:true});
-    letters.forEach(([x,paths],i)=>paint(ctx,inflate(paths,s,i),x,s,i));
-    ctx.scale(s,s);ctx.beginPath();ctx.moveTo(882,57);ctx.bezierCurveTo(905,110,840,75,848,125);
-    ctx.strokeStyle='#fff479';ctx.lineWidth=10;ctx.lineCap='round';ctx.stroke();
+    scale=clamp(window.devicePixelRatio*unit,.65,1.65);
+    balloons.forEach(({canvas,paths,left},i)=>{
+      const body=inflate(paths,scale,i);
+      canvas.width=body.w;
+      canvas.height=body.h;
+      const ctx=canvas.getContext('2d');
+      paint(ctx,body,scale,i);
+      if(i===3){
+        // The yellow accent is painted directly on the H.
+        ctx.setTransform(scale,0,0,scale,-left*scale,0);
+        ctx.beginPath();ctx.moveTo(882,57);ctx.bezierCurveTo(905,110,840,75,848,125);
+        ctx.strokeStyle='#fff479';ctx.lineWidth=10;ctx.lineCap='round';ctx.stroke();
+      }
+    });
   }
+
+  function place(b){
+    const transform=b.x || b.y
+      ? 'translate('+b.x*unit+'px,'+b.y*unit+'px) rotate('+b.x*.072+'deg)'
+      : '';
+    b.canvas.style.transform=transform;
+    if(b===seat) rider.style.transform=transform;
+  }
+  function layout(){
+    unit=word.getBoundingClientRect().width/1440;
+    const heading=word.parentElement;
+    // Rotate the character and K about the same point, including on mobile.
+    const kx=heading.offsetLeft+seat.cx*unit-rider.offsetLeft;
+    const ky=heading.offsetTop+180*unit-rider.offsetTop;
+    rider.style.transformOrigin=kx+'px '+ky+'px';
+    if(scale===undefined) build();
+    else if(Math.abs(clamp(devicePixelRatio*unit,.65,1.65)-scale)>.025){
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(build,160);
+    }
+  }
+
+  // Integrate in short steps to keep the spring stable even on slow frames.
+  let frame=0,lastTime=0;
+  function step(now){
+    frame=0;
+    const elapsed=clamp((now-lastTime)/1000,0,.05);
+    lastTime=now;
+    const steps=Math.max(1,Math.ceil(elapsed*120)),dt=elapsed/steps;
+    let moving=false;
+    for(const b of balloons){
+      if(b.x===b.tx && b.y===b.ty && !b.vx && !b.vy) continue;
+      for(let n=0;n<steps;n++){
+        b.vx+=(340*(b.tx-b.x)-20*b.vx)*dt;
+        b.vy+=(340*(b.ty-b.y)-20*b.vy)*dt;
+        b.x+=b.vx*dt;
+        b.y+=b.vy*dt;
+      }
+      if(Math.abs(b.tx-b.x)+Math.abs(b.ty-b.y)<.04 && Math.abs(b.vx)+Math.abs(b.vy)<.6){
+        b.x=b.tx;b.y=b.ty;b.vx=b.vy=0;
+      } else moving=true;
+      place(b);
+    }
+    if(moving) frame=requestAnimationFrame(step);
+  }
+  function start(){
+    if(!frame){
+      lastTime=performance.now();
+      frame=requestAnimationFrame(step);
+    }
+  }
+  function release(){
+    for(const b of balloons) b.tx=b.ty=0;
+    if(reduced.matches || document.hidden){
+      cancelAnimationFrame(frame);
+      frame=0;
+      for(const b of balloons){
+        b.x=b.y=b.vx=b.vy=0;
+        place(b);
+      }
+    } else start();
+  }
+  function repel(event){
+    if(!event.isPrimary || reduced.matches || document.hidden) return;
+    const rect=word.getBoundingClientRect();
+    const px=(event.clientX-rect.left)/unit,py=(event.clientY-rect.top)/unit;
+    for(const b of balloons){
+      // Rest positions keep the force steady when the mouse stops moving.
+      const dx=b.cx-px,dy=180-py;
+      const distance=Math.hypot(dx,dy);
+      if(distance<9 && (b.tx || b.ty)) continue;
+      const t=clamp(1-Math.hypot(dx/254,dy/310));
+      const force=36*t*t*(3-2*t);
+      b.tx=distance<9 ? 0 : force*dx/distance;
+      b.ty=distance<9 ? -force : force*dy/distance;
+      if(b===seat) b.ty=Math.max(-16,b.ty);
+    }
+    // Pass pressure to neighbours so the narrow I never gets swallowed.
+    for(let i=1;i<balloons.length;i++){
+      const push=balloons[i-1].tx-13;
+      if(push>0) balloons[i].tx=Math.max(balloons[i].tx,push);
+    }
+    for(let i=balloons.length-2;i>=0;i--){
+      const push=balloons[i+1].tx+13;
+      if(push<0) balloons[i].tx=Math.min(balloons[i].tx,push);
+    }
+    start();
+  }
+  scene.addEventListener('pointermove',repel,{passive:true});
+  scene.addEventListener('pointerdown',repel,{passive:true});
+  scene.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse') release()});
+  scene.addEventListener('pointerleave',release);
+  scene.addEventListener('pointercancel',release);
+  window.addEventListener('blur',release);
+  window.addEventListener('scroll',release,{passive:true});
+  window.addEventListener('hashchange',release);
+  document.addEventListener('visibilitychange',release);
+  reduced.addEventListener('change',release);
   // Four-pointed chrome stars. A polar profile gives the concave outline.
   function chrome(canvas){
     const ctx=canvas.getContext('2d');
@@ -181,13 +301,8 @@
     ctx.putImageData(pixels,0,0);
   }
   document.querySelectorAll('.spark').forEach(chrome);
-  build();
-  let prev=word.clientWidth, id;
-  window.addEventListener('resize',()=>{
-    if(Math.abs(word.clientWidth-prev)<40)return;
-    clearTimeout(id);
-    id=setTimeout(()=>{prev=word.clientWidth;build()},180);
-  });
+  layout();
+  new ResizeObserver(()=>{layout();release()}).observe(scene);
 })();
 
 // Keep the foil stars on the same ellipse as its two front/back halves.
